@@ -1,0 +1,2242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>As 2026 Closes, We Begin.</title>
+
+  <!-- Google Fonts: Cormorant Garamond (Editorial Serif) + Plus Jakarta Sans (Clean UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-outer: #020611;
+      --navy-deep: #040A18;
+      --navy-mid: #07142E;
+      --royal-glow: #0F2C67;
+      --royal-bright: #163B8C;
+      --gold: #E6C992;
+      --gold-bright: #F5E2B8;
+      --gold-deep: #C5A059;
+      --pearl: #F8FAFC;
+      --muted: rgba(226, 232, 240, 0.78);
+      --border-gold: rgba(229, 200, 145, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background-color: var(--bg-outer);
+      color: var(--pearl);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .serif {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* ===================================================================== */
+    /* DESKTOP BACKDROP & MOBILE-FIRST STORY STAGE                           */
+    /* ===================================================================== */
+    .desktop-backdrop {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 18% 18%, rgba(22, 59, 140, 0.42), transparent 52%),
+        radial-gradient(circle at 82% 82%, rgba(15, 44, 103, 0.35), transparent 55%),
+        var(--bg-outer);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    #app-stage {
+      position: relative;
+      width: 100%;
+      height: 100dvh;
+      margin: 0 auto;
+      overflow: hidden;
+      background: linear-gradient(168deg, var(--navy-mid) 0%, var(--navy-deep) 60%, #030712 100%);
+      z-index: 10;
+    }
+
+    @media (min-width: 640px) {
+      body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+      }
+      #app-stage {
+        width: 100%;
+        max-width: 440px;
+        height: min(94vh, 860px);
+        border-radius: 28px;
+        border: 1px solid rgba(230, 201, 146, 0.2);
+        box-shadow:
+          0 32px 96px rgba(0, 0, 0, 0.78),
+          0 0 80px rgba(15, 44, 103, 0.38);
+      }
+    }
+
+    /* ===================================================================== */
+    /* AMBIENT ROYAL BLUE GLOW & STARLIGHT CANVAS                            */
+    /* ===================================================================== */
+    .ambient-glow {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .glow-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(78px);
+      opacity: 0.45;
+    }
+
+    .glow-1 {
+      width: 300px;
+      height: 300px;
+      background: var(--royal-bright);
+      top: -90px;
+      left: -80px;
+    }
+
+    .glow-2 {
+      width: 280px;
+      height: 280px;
+      background: var(--royal-glow);
+      bottom: -90px;
+      right: -80px;
+    }
+
+    #fx-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    #confetti-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 45;
+    }
+
+    /* ===================================================================== */
+    /* TYPOGRAPHY, GOLD SHIMMER & GLASS COMPONENTS                           */
+    /* ===================================================================== */
+    .gold-text {
+      background: linear-gradient(110deg, #C5A059 0%, #F5E2B8 38%, #E6C992 55%, #FFF4D6 78%, #C5A059 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: goldShimmer 6s linear infinite;
+    }
+
+    @keyframes goldShimmer {
+      0% { background-position: 0% center; }
+      100% { background-position: 220% center; }
+    }
+
+    .gold-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      background: rgba(15, 44, 103, 0.52);
+      border: 1px solid rgba(230, 201, 146, 0.32);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .glass-panel {
+      background: rgba(7, 20, 46, 0.62);
+      border: 1px solid var(--border-gold);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.4);
+    }
+
+    .btn-primary {
+      position: relative;
+      z-index: 40;
+      width: 100%;
+      padding: 14px 22px;
+      border: none;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: #040A18;
+      background: linear-gradient(135deg, #F5E2B8 0%, #E6C992 52%, #C5A059 100%);
+      box-shadow: 0 10px 28px rgba(230, 201, 146, 0.32);
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 34px rgba(245, 226, 184, 0.45);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-secondary {
+      position: relative;
+      z-index: 40;
+      width: 100%;
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--pearl);
+      background: rgba(15, 44, 103, 0.55);
+      border: 1px solid rgba(230, 201, 146, 0.28);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      cursor: pointer;
+      transition: background 0.18s ease, transform 0.18s ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(22, 59, 140, 0.78);
+    }
+
+    .btn-secondary:active {
+      transform: scale(0.98);
+    }
+
+    /* ===================================================================== */
+    /* COVER SCREEN                                                          */
+    /* ===================================================================== */
+    #cover-screen {
+      position: absolute;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      padding: calc(env(safe-area-inset-top, 14px) + 32px) 26px calc(env(safe-area-inset-bottom, 16px) + 26px);
+      background: linear-gradient(180deg, rgba(7, 20, 46, 0.88) 0%, rgba(4, 10, 24, 0.96) 100%);
+      transition: opacity 0.4s ease;
+    }
+
+    #cover-screen.drag-over {
+      box-shadow: inset 0 0 0 3px var(--gold-bright);
+      background: rgba(15, 44, 103, 0.85);
+    }
+
+    .monogram-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .monogram-line {
+      width: 28px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .monogram-badge {
+      padding: 6px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(230, 201, 146, 0.42);
+      background: rgba(7, 20, 46, 0.65);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.34em;
+      padding-left: 20px;
+      color: var(--gold-bright);
+    }
+
+    .cover-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: auto 0;
+      padding: 12px 0;
+    }
+
+    .cover-title {
+      font-size: clamp(40px, 11vw, 52px);
+      line-height: 1.06;
+      font-weight: 700;
+      margin-bottom: 14px;
+      max-width: 340px;
+    }
+
+    .cover-subtitle {
+      font-size: clamp(19px, 5vw, 22px);
+      line-height: 1.4;
+      color: var(--gold-bright);
+      font-style: italic;
+      opacity: 0.9;
+      max-width: 300px;
+    }
+
+    .cover-footer {
+      width: 100%;
+      max-width: 320px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .cover-hint {
+      font-size: 11px;
+      color: rgba(203, 213, 225, 0.62);
+      letter-spacing: 0.05em;
+    }
+
+    /* Preview Mode Local Media Loader */
+    #preview-loader-card {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .loader-label-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      width: 100%;
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--gold-bright);
+      background: rgba(22, 59, 140, 0.55);
+      border: 1px dashed rgba(230, 201, 146, 0.5);
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .loader-label-btn:hover {
+      background: rgba(22, 59, 140, 0.82);
+      border-color: var(--gold-bright);
+    }
+
+    .loader-label-btn.ready {
+      border-style: solid;
+      border-color: rgba(134, 239, 172, 0.65);
+      color: #BBF7D0;
+    }
+
+    .loader-sub {
+      font-size: 10.5px;
+      color: rgba(203, 213, 225, 0.68);
+    }
+
+    .thumb-strip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 4px;
+      max-width: 100%;
+    }
+
+    .thumb-chip {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--gold);
+      background: var(--navy-mid);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      color: var(--gold-bright);
+    }
+
+    /* ===================================================================== */
+    /* TOP STORY HUD (ZONE 1 OF 3-ZONE LAYOUT)                               */
+    /* ===================================================================== */
+    #story-shell {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+    }
+
+    #story-hud {
+      position: relative;
+      z-index: 40;
+      flex-shrink: 0;
+      padding: calc(env(safe-area-inset-top, 10px) + 12px) 14px 8px;
+    }
+
+    .progress-row {
+      display: flex;
+      gap: 3px;
+      width: 100%;
+      margin-bottom: 10px;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 2.5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-bright));
+    }
+
+    .hud-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .hud-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .hud-chapter-pill {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      background: rgba(15, 44, 103, 0.55);
+      border: 1px solid rgba(230, 201, 146, 0.28);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .paused-tag {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: rgba(4, 10, 24, 0.8);
+      border: 1px solid rgba(230, 201, 146, 0.35);
+    }
+
+    .hud-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      position: relative;
+      z-index: 40;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid rgba(230, 201, 146, 0.26);
+      background: rgba(7, 20, 46, 0.65);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #FFFFFF;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.18s ease, transform 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      background: rgba(22, 59, 140, 0.82);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.92);
+    }
+
+    /* Subtle Prev / Next Edge Arrows */
+    .nav-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 40;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(230, 201, 146, 0.26);
+      background: rgba(4, 10, 24, 0.55);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: var(--gold-bright);
+      font-size: 20px;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0.78;
+      transition: opacity 0.2s ease, background 0.2s ease;
+    }
+
+    .nav-arrow:hover {
+      opacity: 1;
+      background: rgba(22, 59, 140, 0.82);
+    }
+
+    #prev-arrow-btn { left: 8px; }
+    #next-arrow-btn { right: 8px; }
+
+    /* ===================================================================== */
+    /* SLIDES CONTAINER (FILLS SPACE BELOW TOP HUD)                          */
+    /* ===================================================================== */
+    #slides-viewport {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+    }
+
+    .story-slide {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.42s ease;
+      z-index: 10;
+    }
+
+    .story-slide.active {
+      opacity: 1;
+      pointer-events: auto;
+      z-index: 12;
+    }
+
+    /* ===================================================================== */
+    /* 3-ZONE MEDIA SLIDE (ZERO CROPPING, FULL NATIVE QUALITY)               */
+    /* ===================================================================== */
+    .media-slide {
+      padding: 6px 14px calc(env(safe-area-inset-bottom, 12px) + 16px);
+      gap: 12px;
+    }
+
+    /* Zone 2: Dedicated Centered Media Stage */
+    .media-stage {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .media-frame {
+      position: relative;
+      max-width: 100%;
+      max-height: 100%;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      border-radius: 18px;
+      background: rgba(4, 10, 24, 0.55);
+      border: 1px solid var(--border-gold);
+      box-shadow: 0 16px 42px rgba(0, 0, 0, 0.48);
+    }
+
+    .media-frame img,
+    .media-frame video {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 12px;
+      display: block;
+    }
+
+    .media-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      gap: 8px;
+    }
+
+    .placeholder-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(230, 201, 146, 0.1);
+      border: 1px solid rgba(230, 201, 146, 0.35);
+      color: var(--gold-bright);
+      font-size: 18px;
+    }
+
+    /* Video Controls Bar (Below Video, Never Blocking) */
+    .video-controls-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 8px;
+      flex-shrink: 0;
+      z-index: 35;
+    }
+
+    .video-pill-btn {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--gold-bright);
+      background: rgba(15, 44, 103, 0.65);
+      border: 1px solid rgba(230, 201, 146, 0.32);
+      cursor: pointer;
+      transition: background 0.18s ease;
+    }
+
+    .video-pill-btn:hover {
+      background: rgba(22, 59, 140, 0.88);
+    }
+
+    /* Zone 3: Dedicated Caption Area Below Media */
+    .caption-area {
+      flex-shrink: 0;
+      text-align: center;
+      padding: 4px 10px 2px;
+    }
+
+    .caption-date {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    .caption-headline {
+      font-size: clamp(26px, 7vw, 32px);
+      line-height: 1.1;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-bottom: 5px;
+    }
+
+    .caption-text {
+      font-size: 13px;
+      line-height: 1.48;
+      color: var(--muted);
+      font-weight: 300;
+      max-width: 350px;
+      margin: 0 auto;
+    }
+
+    /* ===================================================================== */
+    /* SLIDE 1: OVERVIEW (CLICKABLE 5-CHAPTER TIMELINE)                      */
+    /* ===================================================================== */
+    .overview-slide {
+      padding: 12px 20px calc(env(safe-area-inset-bottom, 14px) + 20px);
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .overview-header {
+      text-align: center;
+    }
+
+    .overview-title {
+      font-size: clamp(34px, 9vw, 42px);
+      line-height: 1.08;
+      font-weight: 700;
+      margin-top: 8px;
+    }
+
+    .chapter-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .chapter-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: rgba(7, 20, 46, 0.65);
+      border: 1px solid rgba(230, 201, 146, 0.22);
+      cursor: pointer;
+      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .chapter-item:hover {
+      background: rgba(15, 44, 103, 0.72);
+      border-color: rgba(230, 201, 146, 0.5);
+      transform: translateX(3px);
+    }
+
+    .chapter-badge {
+      flex-shrink: 0;
+      width: 58px;
+      padding: 6px 4px;
+      border-radius: 10px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--gold-bright);
+      background: rgba(4, 10, 24, 0.75);
+      border: 1px solid rgba(230, 201, 146, 0.32);
+    }
+
+    .chapter-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .chapter-name {
+      font-size: 15px;
+      font-weight: 600;
+      color: #FFFFFF;
+      margin-bottom: 2px;
+    }
+
+    .chapter-desc {
+      font-size: 12px;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .chapter-chevron {
+      color: var(--gold);
+      font-size: 16px;
+      opacity: 0.75;
+    }
+
+    /* ===================================================================== */
+    /* SLIDE 16: HEARTFELT MESSAGE STATIONERY CARD                           */
+    /* ===================================================================== */
+    .note-slide {
+      padding: 10px 20px calc(env(safe-area-inset-bottom, 14px) + 20px);
+      justify-content: center;
+    }
+
+    .stationery-card {
+      display: flex;
+      flex-direction: column;
+      max-height: 100%;
+      padding: 24px 22px;
+      border-radius: 22px;
+      background: linear-gradient(165deg, rgba(15, 44, 103, 0.48), rgba(4, 10, 24, 0.88));
+      border: 1px solid rgba(230, 201, 146, 0.38);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.52);
+    }
+
+    .note-body {
+      flex: 1;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 16px 0;
+      padding-right: 4px;
+      font-size: 19px;
+      line-height: 1.65;
+      color: #F1F5F9;
+      white-space: pre-line;
+    }
+
+    .note-signature {
+      font-size: 22px;
+      font-style: italic;
+      color: var(--gold-bright);
+      text-align: right;
+      padding-top: 10px;
+      border-top: 1px solid rgba(230, 201, 146, 0.18);
+    }
+
+    /* ===================================================================== */
+    /* SLIDE 17: FINALE & LIVE IST COUNTDOWN                                 */
+    /* ===================================================================== */
+    .finale-slide {
+      padding: 14px 22px calc(env(safe-area-inset-bottom, 16px) + 22px);
+      justify-content: space-between;
+      text-align: center;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 10px 0 8px;
+    }
+
+    .cd-box {
+      padding: 14px 6px;
+      border-radius: 16px;
+      background: rgba(15, 44, 103, 0.52);
+      border: 1px solid rgba(230, 201, 146, 0.32);
+    }
+
+    .cd-val {
+      font-size: 30px;
+      font-weight: 700;
+      line-height: 1.05;
+      color: #FFFFFF;
+    }
+
+    .cd-lbl {
+      font-size: 9px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-top: 4px;
+    }
+
+    .finale-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* ===================================================================== */
+    /* FULL-RES GALLERY MODAL & LIGHTBOX VIEWER                              */
+    /* ===================================================================== */
+    #gallery-modal {
+      position: absolute;
+      inset: 0;
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      background: rgba(4, 10, 24, 0.98);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .gallery-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: calc(env(safe-area-inset-top, 12px) + 14px) 16px 12px;
+      border-bottom: 1px solid rgba(230, 201, 146, 0.18);
+    }
+
+    .gallery-grid {
+      flex: 1;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 14px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      align-content: start;
+    }
+
+    .gallery-card {
+      display: flex;
+      flex-direction: column;
+      border-radius: 14px;
+      overflow: hidden;
+      background: rgba(7, 20, 46, 0.72);
+      border: 1px solid rgba(230, 201, 146, 0.22);
+      cursor: pointer;
+    }
+
+    .gallery-thumb-box {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #030712;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+      position: relative;
+    }
+
+    .gallery-thumb-box img,
+    .gallery-thumb-box video {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+
+    .video-badge-mini {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 9px;
+      font-weight: 600;
+      background: rgba(4, 10, 24, 0.82);
+      border: 1px solid var(--gold);
+      color: var(--gold-bright);
+    }
+
+    .gallery-card-label {
+      padding: 7px 9px;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--pearl);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Full-Screen Lightbox */
+    #lightbox-modal {
+      position: absolute;
+      inset: 0;
+      z-index: 70;
+      display: flex;
+      flex-direction: column;
+      background: rgba(2, 6, 17, 0.99);
+      padding: calc(env(safe-area-inset-top, 12px) + 14px) 14px calc(env(safe-area-inset-bottom, 14px) + 16px);
+      gap: 10px;
+    }
+
+    .lightbox-stage {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .lightbox-stage img,
+    .lightbox-stage video {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 12px;
+    }
+
+    .lightbox-nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+  </style>
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://siddhantlakhaiyar.github.io/as-2026-closes/" />
+  <meta property="og:title" content="As 2026 Closes, We Begin." />
+  <meta property="og:description" content="11.11 · 26.12 · 27.12 — Stepping into 2027 together." />
+  <meta property="og:image" content="https://siddhantlakhaiyar.github.io/as-2026-closes/og-thumb.jpg" />
+  <meta property="og:image:secure_url" content="https://siddhantlakhaiyar.github.io/as-2026-closes/og-thumb.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://siddhantlakhaiyar.github.io/as-2026-closes/og-thumb.jpg" />
+</head>
+<body>
+
+  <div class="desktop-backdrop"></div>
+
+  <main id="app-stage" aria-label="As 2026 Closes, We Begin.">
+    <!-- Ambient Royal Blue Glow -->
+    <div class="ambient-glow">
+      <div class="glow-orb glow-1"></div>
+      <div class="glow-orb glow-2"></div>
+    </div>
+
+    <!-- Starlight Background Canvas -->
+    <canvas id="fx-canvas"></canvas>
+    <!-- Confetti Foreground Canvas -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- =================================================================== -->
+    <!-- COVER SCREEN                                                        -->
+    <!-- =================================================================== -->
+    <section id="cover-screen">
+      <div class="monogram-wrap">
+        <span class="monogram-line"></span>
+        <span class="monogram-badge serif">US</span>
+        <span class="monogram-line"></span>
+      </div>
+
+      <div class="cover-center">
+        <h1 class="serif cover-title gold-text">As 2026 Closes,<br />We Begin.</h1>
+        <p class="serif cover-subtitle">From a sunset in Goa to midnight 2027.</p>
+      </div>
+
+      <div class="cover-footer">
+        <button id="begin-story-btn" type="button" class="btn-primary">
+          Begin Our Story ✨
+        </button>
+        <p class="cover-hint">Swipe, tap edges, or use arrows to navigate</p>
+
+        <!-- Preview Mode Local Media Loader (Auto-hides when ./media/ is live) -->
+        <div id="preview-loader-card" class="glass-panel no-tap-nav hidden">
+          <label for="local-media-input" id="loader-label-btn" class="loader-label-btn no-tap-nav">
+            <span>📁 Load Local Photos &amp; Videos (0/14)</span>
+          </label>
+          <input id="local-media-input" type="file" multiple accept="image/*,video/*" class="sr-only" />
+          <p class="loader-sub">Or drag &amp; drop your 12 photos + 2 videos anywhere here</p>
+          <div id="thumb-strip" class="thumb-strip hidden"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- STORY SHELL (HUD + 17 SLIDES)                                       -->
+    <!-- =================================================================== -->
+    <div id="story-shell" class="hidden">
+      <header id="story-hud">
+        <div id="progress-row" class="progress-row"></div>
+        <div class="hud-bar">
+          <div class="hud-left">
+            <span id="hud-chapter-pill" class="hud-chapter-pill">THE CHAPTERS</span>
+            <span id="paused-tag" class="paused-tag hidden">Paused</span>
+          </div>
+          <div class="hud-controls">
+            <button id="sound-btn" type="button" class="icon-btn" aria-label="Toggle music" title="Music">🔇</button>
+            <button id="pause-btn" type="button" class="icon-btn" aria-label="Pause or play" title="Pause / Play">⏸</button>
+            <button id="open-gallery-hud-btn" type="button" class="icon-btn" aria-label="Open gallery" title="Gallery">▦</button>
+            <button id="home-btn" type="button" class="icon-btn" aria-label="Back to cover" title="Cover">✕</button>
+          </div>
+        </div>
+      </header>
+
+      <div id="slides-viewport"></div>
+
+      <button id="prev-arrow-btn" type="button" class="nav-arrow" aria-label="Previous slide">‹</button>
+      <button id="next-arrow-btn" type="button" class="nav-arrow" aria-label="Next slide">›</button>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- FULL-RES GALLERY MODAL                                              -->
+    <!-- =================================================================== -->
+    <div id="gallery-modal" class="no-tap-nav hidden">
+      <div class="gallery-header">
+        <div>
+          <p style="font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:2px;">Full Resolution</p>
+          <h3 class="serif" style="font-size:26px;color:#FFF;">Our Memories</h3>
+        </div>
+        <button id="close-gallery-btn" type="button" class="icon-btn" aria-label="Close gallery">✕</button>
+      </div>
+      <div id="gallery-grid" class="gallery-grid"></div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- FULL-SCREEN LIGHTBOX VIEWER                                         -->
+    <!-- =================================================================== -->
+    <div id="lightbox-modal" class="no-tap-nav hidden">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+        <span id="lightbox-date" class="gold-pill"></span>
+        <button id="close-lightbox-btn" type="button" class="icon-btn" aria-label="Close viewer">✕</button>
+      </div>
+      <div id="lightbox-stage" class="lightbox-stage"></div>
+      <div style="text-align:center;">
+        <h4 id="lightbox-title" class="serif" style="font-size:24px;color:#FFF;margin-bottom:3px;"></h4>
+        <p id="lightbox-caption" style="font-size:12.5px;color:var(--muted);line-height:1.45;"></p>
+      </div>
+      <div class="lightbox-nav-row">
+        <button id="lb-prev-btn" type="button" class="btn-secondary" style="width:auto;padding:8px 18px;">‹ Prev</button>
+        <span id="lb-counter" style="font-size:11px;color:var(--gold-bright);letter-spacing:0.14em;">1 / 14</span>
+        <button id="lb-next-btn" type="button" class="btn-secondary" style="width:auto;padding:8px 18px;">Next ›</button>
+      </div>
+    </div>
+
+    <audio id="bg-audio" loop preload="auto"></audio>
+  </main>
+
+  <script>
+    /**
+     * =========================================================================
+     * STORY_CONFIG — EDIT YOUR MESSAGE, CAPTIONS, OR MEDIA PATHS HERE
+     * =========================================================================
+     */
+    const STORY_CONFIG = {
+      musicSrc: './media/song.mp3',
+      newYearTargetIST: '2027-01-01T00:00:00+05:30',
+
+      // Paste your personal heartfelt message below whenever you're ready:
+      heartfeltMessage: `[Your heartfelt message goes here]
+
+Paste your personal note inside STORY_CONFIG.heartfeltMessage in index.html — it will appear right here in warm editorial typography before 2027 begins.`,
+      signature: 'Always yours',
+
+      // Overview Chapters (Slide 1) — targetSlide is 0-indexed
+      chapters: [
+        { badge: '11 · 11', title: 'Goa & The Question', desc: 'Sunlit shores & a sunset yes', targetSlide: 1 },
+        { badge: '26 · 12', title: 'Our Rings', desc: 'A birthday spent picking forever', targetSlide: 9 },
+        { badge: '27 · 12', title: 'Families & The Gang', desc: 'Celebrating us, all together', targetSlide: 10 },
+        { badge: 'A Note', title: 'From My Heart', desc: 'Words for the year ahead', targetSlide: 15 },
+        { badge: '2027', title: 'Into the New Year', desc: 'Midnight & everything after', targetSlide: 16 }
+      ],
+
+      // 14 Media Items (Slides 2 through 15) in reasoned chronological order
+      mediaItems: [
+        {
+          id: 'goa-couple',
+          type: 'image',
+          filename: 'DSC_0085.JPG',
+          src: './media/DSC_0085.JPG',
+          chapter: 'GOA · BEFORE THE SUNSET',
+          date: '11 · 11 · 2026',
+          headline: 'Ocean Air & Unfiltered Joy',
+          caption: 'Laughing by the waves, hours before everything changed.',
+          duration: 7000
+        },
+        {
+          id: 'goa-solo',
+          type: 'image',
+          filename: 'DSC_0100.JPG',
+          src: './media/DSC_0100.JPG',
+          chapter: 'GOA · BEFORE THE SUNSET',
+          date: '11 · 11 · 2026',
+          headline: 'Effortless',
+          caption: 'A white flower, salt in the wind, and my favorite view.',
+          duration: 7000
+        },
+        {
+          id: 'proposal-setup',
+          type: 'image',
+          filename: 'DSC03951.jpg',
+          src: './media/DSC03951.jpg',
+          chapter: 'THE PROPOSAL',
+          date: '11 · 11 · 2026',
+          headline: 'Waiting for You',
+          caption: 'White roses, candlelight, and one question facing the sea.',
+          duration: 7000
+        },
+        {
+          id: 'video-calm',
+          type: 'video',
+          filename: 'C9912.MP4',
+          src: './media/C9912.MP4',
+          startTime: 0.0,
+          endTime: 3.5,
+          trimLabel: '0:00–0:03.5',
+          chapter: 'THE PROPOSAL',
+          date: '11 · 11 · 2026',
+          headline: 'The Calm Before the Question',
+          caption: 'Waves rolling in as the golden hour settled over the shore.',
+          duration: 9000
+        },
+        {
+          id: 'video-yes',
+          type: 'video',
+          filename: 'C9920.MP4',
+          src: './media/C9920.MP4',
+          startTime: 8.0,
+          endTime: 15.5,
+          trimLabel: '0:08–0:15.5',
+          confetti: true,
+          chapter: '11 · 11 · 2026',
+          date: 'THE MOMENT',
+          headline: 'And She Said Yes.',
+          caption: 'Down on one knee, the ring, that smile, and the warmest hug.',
+          duration: 9000
+        },
+        {
+          id: 'proposal-closeup',
+          type: 'image',
+          filename: 'DSC03967.JPG',
+          src: './media/DSC03967.JPG',
+          chapter: '11 · 11 · 2026',
+          date: 'THE YES',
+          headline: 'Forever Fits Perfectly',
+          caption: 'The exact second the world slowed down.',
+          duration: 7000
+        },
+        {
+          id: 'ring-glow',
+          type: 'image',
+          filename: 'DSC04121.jpg',
+          src: './media/DSC04121.jpg',
+          chapter: '11 · 11 · 2026',
+          date: 'GOLDEN HOUR',
+          headline: 'That Glow',
+          caption: 'Sunset light, the ring, and a smile I never want to forget.',
+          duration: 7000
+        },
+        {
+          id: 'beach-walk',
+          type: 'image',
+          filename: 'DSC03991.jpg',
+          src: './media/DSC03991.jpg',
+          chapter: '11 · 11 · 2026',
+          date: 'AFTER THE YES',
+          headline: 'Hand in Hand',
+          caption: 'Walking down the shoreline—engaged, smiling, and officially on purse duty.',
+          duration: 7000
+        },
+        {
+          id: 'rings-box',
+          type: 'image',
+          filename: 'WhatsApp Image 2026-12-27 at 20.46.20.jpeg',
+          src: './media/WhatsApp Image 2026-12-27 at 20.46.20.jpeg',
+          chapter: '26 · 12 · 2026',
+          date: 'MY BIRTHDAY',
+          headline: 'A Birthday Spent Picking Forever',
+          caption: 'No better way to spend December 26 than choosing our engagement rings together.',
+          duration: 7000
+        },
+        {
+          id: 'dec27-us',
+          type: 'image',
+          filename: 'WhatsApp Image 2026-12-27 at 20.39.07.jpeg',
+          src: './media/WhatsApp Image 2026-12-27 at 20.39.07.jpeg',
+          chapter: '27 · 12 · 2026',
+          date: 'CELEBRATING',
+          headline: 'Us',
+          caption: 'Belated birthday celebrations, smiling into our favorite new chapter.',
+          duration: 7000
+        },
+        {
+          id: 'dec27-her-family',
+          type: 'image',
+          filename: 'WhatsApp Image 2026-12-27 at 20.39.35.jpeg',
+          src: './media/WhatsApp Image 2026-12-27 at 20.39.35.jpeg',
+          chapter: '27 · 12 · 2026',
+          date: 'TOGETHER',
+          headline: 'Her Family',
+          caption: 'Grateful for the warmth, love, and welcome from the people who raised you.',
+          duration: 7000
+        },
+        {
+          id: 'dec27-families-1',
+          type: 'image',
+          filename: 'WhatsApp Image 2026-12-27 at 20.39.17.jpeg',
+          src: './media/WhatsApp Image 2026-12-27 at 20.39.17.jpeg',
+          chapter: '27 · 12 · 2026',
+          date: 'TOGETHER',
+          headline: 'Families',
+          caption: 'Smiles, warmth, and two worlds coming together as one.',
+          duration: 7000
+        },
+        {
+          id: 'dec27-families-2',
+          type: 'image',
+          filename: 'WhatsApp Image 2026-12-27 at 20.40.07.jpeg',
+          src: './media/WhatsApp Image 2026-12-27 at 20.40.07.jpeg',
+          chapter: '27 · 12 · 2026',
+          date: 'TOGETHER',
+          headline: 'Families',
+          caption: 'A room full of blessings as we step toward our next big day.',
+          duration: 7000
+        },
+        {
+          id: 'dec27-gang',
+          type: 'image',
+          filename: 'WhatsApp Image 2026-12-27 at 20.39.07 (1).jpeg',
+          src: './media/WhatsApp Image 2026-12-27 at 20.39.07 (1).jpeg',
+          chapter: '27 · 12 · 2026',
+          date: 'THE CREW',
+          headline: 'The Gang',
+          caption: 'All the cousins in one frame—here’s to endless celebrations ahead.',
+          duration: 7000
+        }
+      ]
+    };
+
+    // =========================================================================
+    // STATE
+    // =========================================================================
+    const localBlobMap = new Map(); // filename.toLowerCase() -> blob URL
+    const videoFullClipMode = new Map(); // item.id -> boolean
+    let slideNodes = [];
+    let currentSlide = 0;
+    let storyActive = false;
+    let isPaused = false;
+    let slideElapsed = 0;
+    let lastTick = null;
+    let soundOn = false;
+    let bgAudioReady = false;
+    let midnightCelebrated = false;
+    let lightboxIndex = 0;
+
+    function getMediaUrl(item) {
+      const key = item.filename.toLowerCase();
+      if (localBlobMap.has(key)) return localBlobMap.get(key);
+      return encodeURI(item.src);
+    }
+
+    // =========================================================================
+    // PROBE LIVE ./media/ FOLDER & HANDLE LOCAL PREVIEW FILES
+    // =========================================================================
+    function probeLiveMedia() {
+      try {
+        const img = new Image();
+        img.onload = () => {
+          document.getElementById('preview-loader-card').classList.add('hidden');
+        };
+        img.onerror = () => {
+          document.getElementById('preview-loader-card').classList.remove('hidden');
+        };
+        img.src = encodeURI('./media/DSC_0085.JPG');
+      } catch (_) {}
+    }
+
+    function handleLocalFiles(fileList) {
+      const files = Array.from(fileList || []);
+      if (!files.length) return;
+
+      files.forEach((file) => {
+        const lower = file.name.toLowerCase();
+        const match = STORY_CONFIG.mediaItems.find(
+          (item) => item.filename.toLowerCase() === lower
+        );
+        if (match) {
+          localBlobMap.set(match.filename.toLowerCase(), URL.createObjectURL(file));
+        }
+      });
+
+      updateLoaderUI();
+      refreshAllMediaElements();
+      if (!document.getElementById('gallery-modal').classList.contains('hidden')) {
+        renderGallery();
+      }
+    }
+
+    function updateLoaderUI() {
+      const total = STORY_CONFIG.mediaItems.length;
+      const loaded = STORY_CONFIG.mediaItems.filter((item) =>
+        localBlobMap.has(item.filename.toLowerCase())
+      ).length;
+
+      const labelBtn = document.getElementById('loader-label-btn');
+      const strip = document.getElementById('thumb-strip');
+
+      if (labelBtn) {
+        labelBtn.innerHTML = loaded >= total
+          ? `<span>✓ ${loaded}/${total} Ready — All Photos &amp; Videos Loaded</span>`
+          : `<span>📁 Load Local Photos &amp; Videos (${loaded}/${total})</span>`;
+        labelBtn.classList.toggle('ready', loaded > 0);
+      }
+
+      if (strip && loaded > 0) {
+        strip.innerHTML = '';
+        STORY_CONFIG.mediaItems.forEach((item) => {
+          const url = localBlobMap.get(item.filename.toLowerCase());
+          if (!url) return;
+          if (item.type === 'video') {
+            const chip = document.createElement('span');
+            chip.className = 'thumb-chip';
+            chip.title = item.filename;
+            chip.textContent = '▶';
+            strip.appendChild(chip);
+          } else {
+            const img = document.createElement('img');
+            img.className = 'thumb-chip';
+            img.src = url;
+            img.alt = item.headline;
+            strip.appendChild(img);
+          }
+        });
+        strip.classList.remove('hidden');
+      }
+    }
+
+    // =========================================================================
+    // BUILD ALL 17 SLIDES
+    // =========================================================================
+    function buildSlides() {
+      const viewport = document.getElementById('slides-viewport');
+      viewport.innerHTML = '';
+
+      // SLIDE 1 (index 0): OVERVIEW
+      const overview = document.createElement('section');
+      overview.className = 'story-slide overview-slide';
+      overview.dataset.duration = '10000';
+      overview.dataset.chapter = 'THE CHAPTERS';
+      overview.innerHTML = `
+        <div class="overview-header">
+          <span class="gold-pill">THE CHAPTERS</span>
+          <h2 class="serif overview-title gold-text">How Forever Started</h2>
+        </div>
+        <div class="chapter-list">
+          ${STORY_CONFIG.chapters.map((ch) => `
+            <button type="button" class="chapter-item no-tap-nav" data-jump="${ch.targetSlide}">
+              <span class="chapter-badge">${ch.badge}</span>
+              <div class="chapter-meta">
+                <div class="chapter-name">${ch.title}</div>
+                <div class="chapter-desc">${ch.desc}</div>
+              </div>
+              <span class="chapter-chevron">›</span>
+            </button>
+          `).join('')}
+        </div>
+      `;
+      viewport.appendChild(overview);
+
+      // SLIDES 2–15 (indices 1..14): 12 PHOTOS + 2 TRIMMED VIDEOS
+      STORY_CONFIG.mediaItems.forEach((item) => {
+        const slide = document.createElement('section');
+        slide.className = 'story-slide media-slide';
+        slide.dataset.duration = String(item.duration);
+        slide.dataset.chapter = item.chapter;
+        slide.dataset.mediaId = item.id;
+        if (item.confetti) slide.dataset.confetti = 'true';
+
+        if (item.type === 'video') {
+          slide.innerHTML = `
+            <div class="media-stage">
+              <div class="media-frame">
+                <video
+                  data-video-id="${item.id}"
+                  playsinline
+                  muted
+                  preload="metadata"
+                  class="no-tap-nav"
+                ></video>
+                <div data-placeholder-id="${item.id}" class="media-placeholder hidden">
+                  <div class="placeholder-icon">▶</div>
+                  <p class="serif" style="font-size:22px;color:var(--gold-bright);">${item.headline}</p>
+                  <p style="font-size:11px;color:var(--muted);">./media/${item.filename}</p>
+                </div>
+              </div>
+              <div class="video-controls-bar no-tap-nav">
+                <button type="button" class="video-pill-btn" data-toggle-trim="${item.id}">
+                  Highlight (${item.trimLabel}) · Watch Full Clip
+                </button>
+                <button type="button" class="video-pill-btn" data-toggle-vmute="${item.id}">
+                  🔇 Unmute
+                </button>
+              </div>
+            </div>
+            <div class="caption-area">
+              <div class="caption-date">${item.date}</div>
+              <h2 class="serif caption-headline ${item.confetti ? 'gold-text' : ''}">${item.headline}</h2>
+              <p class="caption-text">${item.caption}</p>
+            </div>
+          `;
+        } else {
+          slide.innerHTML = `
+            <div class="media-stage">
+              <div class="media-frame">
+                <img data-img-id="${item.id}" alt="${item.headline}" />
+                <div data-placeholder-id="${item.id}" class="media-placeholder hidden">
+                  <div class="placeholder-icon">✦</div>
+                  <p class="serif" style="font-size:22px;color:var(--gold-bright);">${item.headline}</p>
+                  <p style="font-size:11px;color:var(--muted);">./media/${item.filename}</p>
+                </div>
+              </div>
+            </div>
+            <div class="caption-area">
+              <div class="caption-date">${item.date}</div>
+              <h2 class="serif caption-headline">${item.headline}</h2>
+              <p class="caption-text">${item.caption}</p>
+            </div>
+          `;
+        }
+
+        viewport.appendChild(slide);
+      });
+
+      // SLIDE 16 (index 15): HEARTFELT MESSAGE CARD
+      const noteSlide = document.createElement('section');
+      noteSlide.className = 'story-slide note-slide';
+      noteSlide.dataset.duration = '10000';
+      noteSlide.dataset.chapter = 'A NOTE FOR YOU';
+      noteSlide.innerHTML = `
+        <div class="stationery-card no-tap-nav">
+          <div style="text-align:center;">
+            <span class="gold-pill">A NOTE FOR YOU</span>
+            <h2 class="serif gold-text" style="font-size:32px;line-height:1.12;margin-top:10px;">Before 2027 Begins...</h2>
+          </div>
+          <div class="serif note-body">${escapeHtml(STORY_CONFIG.heartfeltMessage)}</div>
+          <div class="serif note-signature">${escapeHtml(STORY_CONFIG.signature)}</div>
+        </div>
+      `;
+      viewport.appendChild(noteSlide);
+
+      // SLIDE 17 (index 16): FINALE + LIVE IST COUNTDOWN
+      const finale = document.createElement('section');
+      finale.className = 'story-slide finale-slide';
+      finale.dataset.duration = '0';
+      finale.dataset.chapter = 'HAPPY NEW YEAR';
+      finale.dataset.finale = 'true';
+      finale.innerHTML = `
+        <div style="margin-top:8px;">
+          <span class="gold-pill">HAPPY NEW YEAR</span>
+          <h2 class="serif gold-text" style="font-size:38px;line-height:1.08;margin-top:10px;">Here’s to 2027 —<br />Together.</h2>
+        </div>
+
+        <div id="countdown-wrap">
+          <div class="countdown-grid">
+            <div class="cd-box">
+              <div id="cd-days" class="cd-val serif">00</div>
+              <div class="cd-lbl">Days</div>
+            </div>
+            <div class="cd-box">
+              <div id="cd-hours" class="cd-val serif">00</div>
+              <div class="cd-lbl">Hours</div>
+            </div>
+            <div class="cd-box">
+              <div id="cd-mins" class="cd-val serif">00</div>
+              <div class="cd-lbl">Mins</div>
+            </div>
+            <div class="cd-box">
+              <div id="cd-secs" class="cd-val serif">00</div>
+              <div class="cd-lbl">Secs</div>
+            </div>
+          </div>
+          <p style="font-size:11px;color:rgba(203,213,225,0.72);letter-spacing:0.06em;">Until January 1, 2027 · 00:00 IST</p>
+        </div>
+
+        <div id="midnight-banner" class="glass-panel hidden" style="padding:18px;border-radius:18px;">
+          <h3 class="serif gold-text" style="font-size:32px;line-height:1.15;margin-bottom:10px;">Happy New Year 2027 ✨</h3>
+          <button id="celebrate-again-btn" type="button" class="btn-secondary" style="width:auto;padding:8px 18px;">Pop Confetti ✨</button>
+        </div>
+
+        <div class="finale-actions no-tap-nav">
+          <button id="open-gallery-finale-btn" type="button" class="btn-primary">View Full-Res Gallery</button>
+          <button id="replay-story-btn" type="button" class="btn-secondary">Replay Story ↺</button>
+        </div>
+      `;
+      viewport.appendChild(finale);
+
+      slideNodes = Array.from(viewport.querySelectorAll('.story-slide'));
+      buildProgressBars();
+      refreshAllMediaElements();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function buildProgressBars() {
+      const row = document.getElementById('progress-row');
+      row.innerHTML = '';
+      slideNodes.forEach((_, idx) => {
+        const track = document.createElement('div');
+        track.className = 'progress-track';
+        const fill = document.createElement('div');
+        fill.className = 'progress-fill';
+        fill.id = `prog-${idx}`;
+        track.appendChild(fill);
+        row.appendChild(track);
+      });
+    }
+
+    function refreshAllMediaElements() {
+      STORY_CONFIG.mediaItems.forEach((item) => {
+        const url = getMediaUrl(item);
+        const placeholder = document.querySelector(`[data-placeholder-id="${item.id}"]`);
+
+        if (item.type === 'image') {
+          const img = document.querySelector(`[data-img-id="${item.id}"]`);
+          if (!img) return;
+          img.onload = () => {
+            img.classList.remove('hidden');
+            if (placeholder) placeholder.classList.add('hidden');
+          };
+          img.onerror = () => {
+            img.classList.add('hidden');
+            if (placeholder) placeholder.classList.remove('hidden');
+          };
+          img.src = url;
+        } else {
+          const vid = document.querySelector(`[data-video-id="${item.id}"]`);
+          if (!vid) return;
+          vid.onloadedmetadata = () => {
+            vid.classList.remove('hidden');
+            if (placeholder) placeholder.classList.add('hidden');
+            const isFull = videoFullClipMode.get(item.id) === true;
+            if (!isFull && typeof item.startTime === 'number') {
+              try { vid.currentTime = item.startTime; } catch (_) {}
+            }
+          };
+          vid.onerror = () => {
+            vid.classList.add('hidden');
+            if (placeholder) placeholder.classList.remove('hidden');
+          };
+          vid.ontimeupdate = () => {
+            const isFull = videoFullClipMode.get(item.id) === true;
+            if (!isFull && typeof item.endTime === 'number' && vid.currentTime >= item.endTime) {
+              vid.currentTime = item.startTime || 0;
+              if (!vid.paused) vid.play().catch(() => {});
+            }
+          };
+          vid.src = url;
+          vid.load();
+        }
+      });
+    }
+
+    // =========================================================================
+    // STORY PLAYBACK & VIDEO SYNC
+    // =========================================================================
+    function pauseAllVideos() {
+      document.querySelectorAll('#slides-viewport video').forEach((v) => {
+        try { v.pause(); } catch (_) {}
+      });
+    }
+
+    function syncActiveVideo() {
+      pauseAllVideos();
+      const activeNode = slideNodes[currentSlide];
+      if (!activeNode) return;
+      const vid = activeNode.querySelector('video');
+      if (!vid || vid.classList.contains('hidden')) return;
+
+      const item = STORY_CONFIG.mediaItems.find((m) => m.id === activeNode.dataset.mediaId);
+      const isFull = item && videoFullClipMode.get(item.id) === true;
+      if (item && !isFull && typeof item.startTime === 'number') {
+        try { vid.currentTime = item.startTime; } catch (_) {}
+      }
+      if (!isPaused) {
+        vid.play().catch(() => {});
+      }
+    }
+
+    function beginStory() {
+      document.getElementById('cover-screen').classList.add('hidden');
+      document.getElementById('story-shell').classList.remove('hidden');
+      storyActive = true;
+      setPaused(false);
+      goToSlide(0);
+    }
+
+    function returnToCover() {
+      storyActive = false;
+      pauseAllVideos();
+      setPaused(true);
+      document.getElementById('story-shell').classList.add('hidden');
+      document.getElementById('cover-screen').classList.remove('hidden');
+    }
+
+    function goToSlide(index) {
+      if (index < 0) index = 0;
+      if (index >= slideNodes.length) index = slideNodes.length - 1;
+
+      currentSlide = index;
+      slideElapsed = 0;
+      lastTick = performance.now();
+
+      slideNodes.forEach((node, i) => {
+        node.classList.toggle('active', i === currentSlide);
+        const fill = document.getElementById(`prog-${i}`);
+        if (fill) {
+          if (i < currentSlide) fill.style.width = '100%';
+          else if (i > currentSlide) fill.style.width = '0%';
+          else fill.style.width = Number(node.dataset.duration) === 0 ? '100%' : '0%';
+        }
+      });
+
+      const activeNode = slideNodes[currentSlide];
+      document.getElementById('hud-chapter-pill').textContent = activeNode.dataset.chapter || '';
+      document.getElementById('prev-arrow-btn').style.visibility = currentSlide === 0 ? 'hidden' : 'visible';
+      document.getElementById('next-arrow-btn').style.visibility = currentSlide === slideNodes.length - 1 ? 'hidden' : 'visible';
+
+      syncActiveVideo();
+
+      if (activeNode.dataset.confetti === 'true') {
+        launchConfetti(125);
+      }
+      if (activeNode.dataset.finale === 'true' && midnightCelebrated) {
+        launchConfetti(110);
+      }
+    }
+
+    function nextSlide() {
+      if (currentSlide < slideNodes.length - 1) goToSlide(currentSlide + 1);
+    }
+
+    function prevSlide() {
+      if (currentSlide > 0) goToSlide(currentSlide - 1);
+    }
+
+    function setPaused(paused) {
+      isPaused = paused;
+      document.getElementById('pause-btn').textContent = isPaused ? '▶' : '⏸';
+      document.getElementById('paused-tag').classList.toggle('hidden', !isPaused);
+      lastTick = performance.now();
+
+      const activeNode = slideNodes[currentSlide];
+      const vid = activeNode?.querySelector('video');
+      if (vid && !vid.classList.contains('hidden')) {
+        if (isPaused) vid.pause();
+        else vid.play().catch(() => {});
+      }
+    }
+
+    function tickProgress(now) {
+      if (storyActive && !isPaused) {
+        const activeNode = slideNodes[currentSlide];
+        const dur = Number(activeNode?.dataset.duration || 0);
+        const mediaId = activeNode?.dataset.mediaId;
+        const inFullClip = mediaId && videoFullClipMode.get(mediaId) === true;
+
+        if (dur > 0 && !inFullClip) {
+          if (lastTick === null) lastTick = now;
+          slideElapsed += now - lastTick;
+          const pct = Math.min((slideElapsed / dur) * 100, 100);
+          const fill = document.getElementById(`prog-${currentSlide}`);
+          if (fill) fill.style.width = `${pct}%`;
+          if (slideElapsed >= dur) nextSlide();
+        }
+      }
+      lastTick = now;
+      requestAnimationFrame(tickProgress);
+    }
+
+    // =========================================================================
+    // OPTIONAL BACKGROUND AUDIO + WARM WEB AUDIO CHORD FALLBACK
+    // =========================================================================
+    let audioCtx = null;
+
+    function initBgAudio() {
+      try {
+        const audio = document.getElementById('bg-audio');
+        audio.src = encodeURI(STORY_CONFIG.musicSrc);
+        audio.oncanplaythrough = () => { bgAudioReady = true; };
+        audio.onerror = () => { bgAudioReady = false; };
+      } catch (_) {}
+    }
+
+    function playWarmAmbientChord() {
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const freqs = [261.63, 329.63, 392.0, 493.88];
+        const now = audioCtx.currentTime;
+        freqs.forEach((f, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(f, now + idx * 0.14);
+          gain.gain.setValueAtTime(0.0001, now + idx * 0.14);
+          gain.gain.exponentialRampToValueAtTime(0.032, now + idx * 0.14 + 0.12);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.14 + 2.4);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + idx * 0.14);
+          osc.stop(now + idx * 0.14 + 2.5);
+        });
+      } catch (_) {}
+    }
+
+    function toggleSound() {
+      soundOn = !soundOn;
+      document.getElementById('sound-btn').textContent = soundOn ? '🎵' : '🔇';
+      try {
+        const audio = document.getElementById('bg-audio');
+        if (bgAudioReady) {
+          if (soundOn) {
+            audio.volume = 0.55;
+            audio.play().catch(() => {});
+          } else {
+            audio.pause();
+          }
+        } else if (soundOn) {
+          playWarmAmbientChord();
+        }
+      } catch (_) {}
+    }
+
+    // =========================================================================
+    // LIVE IST COUNTDOWN TO JANUARY 1, 2027
+    // =========================================================================
+    function updateCountdown() {
+      try {
+        const target = new Date(STORY_CONFIG.newYearTargetIST).getTime();
+        const diff = target - Date.now();
+        const cdWrap = document.getElementById('countdown-wrap');
+        const banner = document.getElementById('midnight-banner');
+        if (!cdWrap || !banner) return;
+
+        if (diff <= 0) {
+          cdWrap.classList.add('hidden');
+          banner.classList.remove('hidden');
+          if (!midnightCelebrated) {
+            midnightCelebrated = true;
+            if (slideNodes[currentSlide]?.dataset.finale === 'true') {
+              launchConfetti(150);
+            }
+          }
+          return;
+        }
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const mins = Math.floor((diff / (1000 * 60)) % 60);
+        const secs = Math.floor((diff / 1000) % 60);
+
+        document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+        document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+        document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+        document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+      } catch (_) {}
+    }
+
+    // =========================================================================
+    // FULL-RES GALLERY & LIGHTBOX
+    // =========================================================================
+    function renderGallery() {
+      const grid = document.getElementById('gallery-grid');
+      grid.innerHTML = '';
+
+      STORY_CONFIG.mediaItems.forEach((item, idx) => {
+        const card = document.createElement('div');
+        card.className = 'gallery-card';
+        const url = getMediaUrl(item);
+
+        if (item.type === 'video') {
+          card.innerHTML = `
+            <div class="gallery-thumb-box">
+              <video src="${url}" muted playsinline preload="metadata"></video>
+              <span class="video-badge-mini">VIDEO</span>
+            </div>
+            <div class="gallery-card-label">${item.headline}</div>
+          `;
+        } else {
+          card.innerHTML = `
+            <div class="gallery-thumb-box">
+              <img src="${url}" alt="${item.headline}" />
+            </div>
+            <div class="gallery-card-label">${item.headline}</div>
+          `;
+        }
+
+        card.addEventListener('click', () => openLightbox(idx));
+        grid.appendChild(card);
+      });
+    }
+
+    function openGallery() {
+      setPaused(true);
+      renderGallery();
+      document.getElementById('gallery-modal').classList.remove('hidden');
+    }
+
+    function closeGallery() {
+      document.getElementById('gallery-modal').classList.add('hidden');
+    }
+
+    function openLightbox(idx) {
+      lightboxIndex = (idx + STORY_CONFIG.mediaItems.length) % STORY_CONFIG.mediaItems.length;
+      const item = STORY_CONFIG.mediaItems[lightboxIndex];
+      const url = getMediaUrl(item);
+      const stage = document.getElementById('lightbox-stage');
+      stage.innerHTML = '';
+
+      if (item.type === 'video') {
+        const v = document.createElement('video');
+        v.src = url;
+        v.controls = true;
+        v.playsInline = true;
+        v.autoplay = true;
+        stage.appendChild(v);
+      } else {
+        const img = document.createElement('img');
+        img.src = url;
+        img.alt = item.headline;
+        stage.appendChild(img);
+      }
+
+      document.getElementById('lightbox-date').textContent = item.date;
+      document.getElementById('lightbox-title').textContent = item.headline;
+      document.getElementById('lightbox-caption').textContent = item.caption;
+      document.getElementById('lb-counter').textContent = `${lightboxIndex + 1} / ${STORY_CONFIG.mediaItems.length}`;
+      document.getElementById('lightbox-modal').classList.remove('hidden');
+    }
+
+    function closeLightbox() {
+      const stage = document.getElementById('lightbox-stage');
+      const v = stage.querySelector('video');
+      if (v) v.pause();
+      stage.innerHTML = '';
+      document.getElementById('lightbox-modal').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // STARLIGHT & CONFETTI CANVASES
+    // =========================================================================
+    const fxCanvas = document.getElementById('fx-canvas');
+    const fxCtx = fxCanvas.getContext('2d');
+    const cfCanvas = document.getElementById('confetti-canvas');
+    const cfCtx = cfCanvas.getContext('2d');
+    let stars = [];
+    let confetti = [];
+
+    function resizeCanvases() {
+      const stage = document.getElementById('app-stage');
+      fxCanvas.width = cfCanvas.width = stage.clientWidth;
+      fxCanvas.height = cfCanvas.height = stage.clientHeight;
+    }
+
+    function initStars() {
+      stars = Array.from({ length: 34 }, () => ({
+        x: Math.random() * fxCanvas.width,
+        y: Math.random() * fxCanvas.height,
+        r: Math.random() * 1.6 + 0.5,
+        vy: -(Math.random() * 0.2 + 0.05),
+        rgb: Math.random() > 0.35 ? '245, 226, 184' : '147, 197, 253',
+        alpha: Math.random() * 0.5 + 0.15,
+        phase: Math.random() * Math.PI * 2
+      }));
+    }
+
+    function launchConfetti(count = 110) {
+      const palette = ['#F5E2B8', '#E6C992', '#FFFFFF', '#2563EB', '#93C5FD'];
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 6 + 2.2;
+        confetti.push({
+          x: cfCanvas.width * (0.2 + Math.random() * 0.6),
+          y: cfCanvas.height * (0.2 + Math.random() * 0.18),
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 2.8,
+          size: Math.random() * 6 + 3.5,
+          color: palette[Math.floor(Math.random() * palette.length)],
+          rot: Math.random() * 360,
+          vRot: (Math.random() - 0.5) * 11,
+          life: 1
+        });
+      }
+    }
+
+    function renderAnimations() {
+      fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+      for (const s of stars) {
+        s.y += s.vy;
+        s.phase += 0.02;
+        if (s.y < -6) {
+          s.y = fxCanvas.height + 6;
+          s.x = Math.random() * fxCanvas.width;
+        }
+        const a = s.alpha * (0.55 + 0.45 * Math.sin(s.phase));
+        fxCtx.beginPath();
+        fxCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        fxCtx.fillStyle = `rgba(${s.rgb}, ${a})`;
+        fxCtx.fill();
+      }
+
+      cfCtx.clearRect(0, 0, cfCanvas.width, cfCanvas.height);
+      for (let i = confetti.length - 1; i >= 0; i--) {
+        const c = confetti[i];
+        c.x += c.vx;
+        c.y += c.vy;
+        c.vy += 0.13;
+        c.vx *= 0.99;
+        c.rot += c.vRot;
+        c.life -= 0.011;
+        if (c.life <= 0 || c.y > cfCanvas.height + 24) {
+          confetti.splice(i, 1);
+          continue;
+        }
+        cfCtx.save();
+        cfCtx.translate(c.x, c.y);
+        cfCtx.rotate((c.rot * Math.PI) / 180);
+        cfCtx.globalAlpha = Math.max(c.life, 0);
+        cfCtx.fillStyle = c.color;
+        cfCtx.fillRect(-c.size / 2, -c.size / 4, c.size, c.size * 0.55);
+        cfCtx.restore();
+      }
+
+      requestAnimationFrame(renderAnimations);
+    }
+
+    // =========================================================================
+    // EVENT BINDINGS
+    // =========================================================================
+    function bindEvents() {
+      const cover = document.getElementById('cover-screen');
+      const fileInput = document.getElementById('local-media-input');
+      const viewport = document.getElementById('slides-viewport');
+
+      // Begin Story
+      document.getElementById('begin-story-btn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        beginStory();
+      });
+
+      // Local Media Picker (Native <label for="local-media-input">)
+      fileInput.addEventListener('change', (e) => {
+        handleLocalFiles(e.target.files);
+        e.target.value = '';
+      });
+
+      // Drag & Drop onto Cover
+      ['dragenter', 'dragover'].forEach((evt) => {
+        cover.addEventListener(evt, (e) => {
+          e.preventDefault();
+          cover.classList.add('drag-over');
+        });
+      });
+      ['dragleave', 'drop'].forEach((evt) => {
+        cover.addEventListener(evt, (e) => {
+          e.preventDefault();
+          cover.classList.remove('drag-over');
+        });
+      });
+      cover.addEventListener('drop', (e) => {
+        handleLocalFiles(e.dataTransfer?.files);
+      });
+
+      // HUD Controls
+      document.getElementById('sound-btn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleSound();
+      });
+      document.getElementById('pause-btn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        setPaused(!isPaused);
+      });
+      document.getElementById('open-gallery-hud-btn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        openGallery();
+      });
+      document.getElementById('home-btn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        returnToCover();
+      });
+
+      // Prev / Next Arrows
+      document.getElementById('prev-arrow-btn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        prevSlide();
+      });
+      document.getElementById('next-arrow-btn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        nextSlide();
+      });
+
+      // Delegated Clicks inside Slides (Overview Chapters, Video Controls, Finale Buttons)
+      viewport.addEventListener('click', (e) => {
+        const jumpBtn = e.target.closest('[data-jump]');
+        if (jumpBtn) {
+          e.stopPropagation();
+          goToSlide(Number(jumpBtn.dataset.jump));
+          return;
+        }
+
+        const trimBtn = e.target.closest('[data-toggle-trim]');
+        if (trimBtn) {
+          e.stopPropagation();
+          const id = trimBtn.dataset.toggleTrim;
+          const item = STORY_CONFIG.mediaItems.find((m) => m.id === id);
+          const vid = document.querySelector(`[data-video-id="${id}"]`);
+          const nowFull = !(videoFullClipMode.get(id) === true);
+          videoFullClipMode.set(id, nowFull);
+
+          trimBtn.textContent = nowFull
+            ? `Full Clip · Back to Highlight (${item.trimLabel})`
+            : `Highlight (${item.trimLabel}) · Watch Full Clip`;
+
+          if (vid) {
+            vid.currentTime = nowFull ? 0 : (item.startTime || 0);
+            vid.loop = nowFull;
+            vid.play().catch(() => {});
+          }
+          return;
+        }
+
+        const vmuteBtn = e.target.closest('[data-toggle-vmute]');
+        if (vmuteBtn) {
+          e.stopPropagation();
+          const id = vmuteBtn.dataset.toggleVmute;
+          const vid = document.querySelector(`[data-video-id="${id}"]`);
+          if (vid) {
+            vid.muted = !vid.muted;
+            vmuteBtn.textContent = vid.muted ? '🔇 Unmute' : '🔊 Mute';
+          }
+          return;
+        }
+
+        if (e.target.closest('#open-gallery-finale-btn')) {
+          e.stopPropagation();
+          openGallery();
+          return;
+        }
+        if (e.target.closest('#replay-story-btn')) {
+          e.stopPropagation();
+          setPaused(false);
+          goToSlide(0);
+          return;
+        }
+        if (e.target.closest('#celebrate-again-btn')) {
+          e.stopPropagation();
+          launchConfetti(140);
+          return;
+        }
+      });
+
+      // Safe Edge-Tap & Swipe Navigation on Slides Viewport
+      let startX = 0;
+      let startY = 0;
+      let downTime = 0;
+
+      viewport.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('button, label, input, video, a, .no-tap-nav')) return;
+        startX = e.clientX;
+        startY = e.clientY;
+        downTime = Date.now();
+      });
+
+      viewport.addEventListener('pointerup', (e) => {
+        if (e.target.closest('button, label, input, video, a, .no-tap-nav')) return;
+        if (!downTime) return;
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+        const elapsed = Date.now() - downTime;
+        downTime = 0;
+
+        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+          if (dx < 0) nextSlide();
+          else prevSlide();
+          return;
+        }
+
+        if (elapsed < 300 && Math.abs(dx) < 15 && Math.abs(dy) < 15) {
+          const rect = viewport.getBoundingClientRect();
+          const relX = (e.clientX - rect.left) / rect.width;
+          if (relX < 0.32) prevSlide();
+          else nextSlide();
+        }
+      });
+
+      // Gallery & Lightbox Controls
+      document.getElementById('close-gallery-btn').addEventListener('click', closeGallery);
+      document.getElementById('close-lightbox-btn').addEventListener('click', closeLightbox);
+      document.getElementById('lb-prev-btn').addEventListener('click', () => openLightbox(lightboxIndex - 1));
+      document.getElementById('lb-next-btn').addEventListener('click', () => openLightbox(lightboxIndex + 1));
+
+      // Keyboard Shortcuts
+      window.addEventListener('keydown', (e) => {
+        const lbOpen = !document.getElementById('lightbox-modal').classList.contains('hidden');
+        const galOpen = !document.getElementById('gallery-modal').classList.contains('hidden');
+
+        if (lbOpen) {
+          if (e.key === 'Escape') closeLightbox();
+          else if (e.key === 'ArrowRight') openLightbox(lightboxIndex + 1);
+          else if (e.key === 'ArrowLeft') openLightbox(lightboxIndex - 1);
+          return;
+        }
+        if (galOpen) {
+          if (e.key === 'Escape') closeGallery();
+          return;
+        }
+        if (!storyActive) return;
+
+        if (e.key === 'ArrowRight') nextSlide();
+        else if (e.key === 'ArrowLeft') prevSlide();
+        else if (e.key === ' ') {
+          e.preventDefault();
+          setPaused(!isPaused);
+        }
+      });
+
+      window.addEventListener('resize', resizeCanvases);
+    }
+
+    // =========================================================================
+    // BOOTSTRAP
+    // =========================================================================
+    window.onload = function () {
+      resizeCanvases();
+      initStars();
+      buildSlides();
+      initBgAudio();
+      probeLiveMedia();
+      bindEvents();
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+      renderAnimations();
+      requestAnimationFrame(tickProgress);
+    };
+  </script>
+</body>
+</html>
