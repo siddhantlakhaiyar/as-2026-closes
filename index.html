@@ -2306,5 +2306,54 @@ Paste your personal note inside STORY_CONFIG.heartfeltMessage in index.html — 
 })();
 </script>
 
+
+<style id="clean-video-ui">
+.video-controls, .vid-controls, .clip-controls, .video-actions, .video-bar, .media-controls,
+[data-action*="mute"], [data-action*="clip"], [data-action*="full"] {
+  display: none !important;
+}
+video::-webkit-media-controls {
+  display: none !important;
+}
+</style>
+<script id="clean-video-script">
+(function () {
+  const HIDE_RE = /(watch\s*full|full\s*clip|highlight|unmute|mute|🔇|🔊|sound\s*on|sound\s*off)/i;
+
+  function cleanVideoUI() {
+    document.querySelectorAll("video").forEach((v) => {
+      v.muted = true;
+      v.defaultMuted = true;
+      v.volume = 0;
+      v.removeAttribute("controls");
+    });
+
+    document.querySelectorAll("button, [role=button]").forEach((btn) => {
+      if (btn.id === "bg-music-btn") return;
+      if (btn.closest("header, .hud, .top-hud, .story-header, .cover, #cover")) return;
+      const label = ((btn.textContent || "") + " " + (btn.getAttribute("aria-label") || "")).trim();
+      if (HIDE_RE.test(label)) {
+        btn.style.setProperty("display", "none", "important");
+        const parent = btn.parentElement;
+        if (parent && parent.tagName === "DIV") {
+          const visibleKids = Array.from(parent.children).filter(
+            (el) => getComputedStyle(el).display !== "none"
+          );
+          if (visibleKids.length === 0) {
+            parent.style.setProperty("display", "none", "important");
+          }
+        }
+      }
+    });
+  }
+
+  cleanVideoUI();
+  new MutationObserver(cleanVideoUI).observe(document.documentElement, {
+    childList: true,
+    subtree: true
+  });
+})();
+</script>
+
 </body>
 </html>
