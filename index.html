@@ -2406,5 +2406,74 @@ video::-webkit-media-controls {
 })();
 </script>
 
+
+<style id="fix-pause-style">
+button.clean-hud-btn,
+[role="button"].clean-hud-btn,
+button[id*="pause" i]:not(#bg-music-btn),
+button[aria-label*="pause" i]:not(#bg-music-btn),
+button[aria-label*="play" i]:not(#bg-music-btn) {
+  background: rgba(8, 20, 46, 0.72) !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.24) !important;
+  box-shadow: none !important;
+}
+button.clean-hud-btn:hover,
+[role="button"].clean-hud-btn:hover {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border-color: rgba(255, 255, 255, 0.4) !important;
+}
+</style>
+<script id="fix-pause-script">
+(function () {
+  const PLAY_SVG = '<svg data-clean-icon="play" viewBox="0 0 24 24" width="14" height="14" fill="#ffffff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+  const PAUSE_SVG = '<svg data-clean-icon="pause" viewBox="0 0 24 24" width="14" height="14" fill="#ffffff" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
+
+  function stylePauseBtn() {
+    document.querySelectorAll("button, [role=button]").forEach((btn) => {
+      if (btn.id === "bg-music-btn") return;
+      const rect = btn.getBoundingClientRect();
+      if (rect.width === 0 || rect.top > 140) return;
+
+      const rawText = (btn.textContent || "").trim();
+      const meta = [
+        btn.id || "",
+        btn.className || "",
+        btn.getAttribute("aria-label") || "",
+        btn.getAttribute("title") || ""
+      ].join(" ");
+
+      const isPlayPause = /(play|pause)/i.test(meta) || /(▶|►|⏸|❚❚|‖|\|\|)/.test(rawText);
+      if (!isPlayPause) return;
+
+      btn.classList.add("clean-hud-btn");
+      btn.style.setProperty("background", "rgba(8, 20, 46, 0.72)", "important");
+      btn.style.setProperty("color", "#ffffff", "important");
+      btn.style.setProperty("border-color", "rgba(255, 255, 255, 0.24)", "important");
+      btn.style.setProperty("box-shadow", "none", "important");
+
+      if (btn.querySelector("svg[data-clean-icon]")) return;
+
+      if (/(⏸|❚❚|‖|\|\|)/.test(rawText)) {
+        btn.innerHTML = PAUSE_SVG;
+        btn.setAttribute("aria-label", "Pause");
+      } else if (/(▶|►)/.test(rawText)) {
+        btn.innerHTML = PLAY_SVG;
+        btn.setAttribute("aria-label", "Play");
+      }
+    });
+  }
+
+  stylePauseBtn();
+  new MutationObserver(stylePauseBtn).observe(document.documentElement, {
+    childList: true,
+    subtree: true,
+    attributes: true,
+    characterData: true
+  });
+})();
+</script>
+
 </body>
 </html>
