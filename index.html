@@ -1252,7 +1252,7 @@ Paste your personal note inside STORY_CONFIG.heartfeltMessage in index.html — 
           chapter: '11 · 11 · 2026',
           date: 'AFTER THE YES',
           headline: 'Hand in Hand',
-          caption: 'Walking down the shoreline—engaged, smiling, and officially on purse duty.',
+          caption: 'Walking down the shoreline—still soaking in the yes, and officially on purse duty.',
           duration: 7000
         },
         {
@@ -1280,45 +1280,45 @@ Paste your personal note inside STORY_CONFIG.heartfeltMessage in index.html — 
         {
           id: 'dec27-her-family',
           type: 'image',
-          filename: 'WhatsApp Image 2026-12-27 at 20.39.35.jpeg',
+          filename: "The Warmest Welcome",
           src: './media/WhatsApp Image 2026-12-27 at 20.39.35.jpeg',
           chapter: '27 · 12 · 2026',
           date: 'TOGETHER',
-          headline: 'Her Family',
-          caption: 'Grateful for the warmth, love, and welcome from the people who raised you.',
+          headline: 'The Warmest Welcome',
+          caption: "Smiling alongside the people who mean the world to her.",
           duration: 7000
         },
         {
           id: 'dec27-families-1',
           type: 'image',
-          filename: 'WhatsApp Image 2026-12-27 at 20.39.17.jpeg',
+          filename: "Grace & Warmth",
           src: './media/WhatsApp Image 2026-12-27 at 20.39.17.jpeg',
           chapter: '27 · 12 · 2026',
           date: 'TOGETHER',
           headline: 'Families',
-          caption: 'Smiles, warmth, and two worlds coming together as one.',
+          caption: "The smiles, blessings, and warmth that lit up the whole afternoon.",
           duration: 7000
         },
         {
           id: 'dec27-families-2',
           type: 'image',
-          filename: 'WhatsApp Image 2026-12-27 at 20.40.07.jpeg',
+          filename: "Under One Roof",
           src: './media/WhatsApp Image 2026-12-27 at 20.40.07.jpeg',
           chapter: '27 · 12 · 2026',
           date: 'TOGETHER',
           headline: 'Families',
-          caption: 'A room full of blessings as we step toward our next big day.',
+          caption: "Good conversations, easy laughter, and both sides finally coming together.",
           duration: 7000
         },
         {
           id: 'dec27-gang',
           type: 'image',
-          filename: 'WhatsApp Image 2026-12-27 at 20.39.07 (1).jpeg',
+          filename: "The Gang",
           src: './media/WhatsApp Image 2026-12-27 at 20.39.07 (1).jpeg',
           chapter: '27 · 12 · 2026',
           date: 'THE CREW',
           headline: 'The Gang',
-          caption: 'All the cousins in one frame—here’s to endless celebrations ahead.',
+          caption: "The laughs, energy, and favorite people who made the celebration unforgettable.",
           duration: 7000
         }
       ]
@@ -2351,6 +2351,57 @@ video::-webkit-media-controls {
   new MutationObserver(cleanVideoUI).observe(document.documentElement, {
     childList: true,
     subtree: true
+  });
+})();
+</script>
+
+
+<script id="clean-hud-buttons">
+(function () {
+  const KEEP_RE = /(play|pause|close|▶|❚❚|⏸|×|✕|✖)/i;
+  const HIDE_RE = /(mute|unmute|sound|audio|volume|gallery|grid|memories|🔇|🔊|🔈|🔉|▦|⊞|▤|☷)/i;
+
+  function cleanTopHud() {
+    const allBtns = Array.from(document.querySelectorAll("button, [role=button]"));
+    const closeBtns = allBtns.filter((b) => {
+      if (b.id === "bg-music-btn") return false;
+      const rect = b.getBoundingClientRect();
+      if (rect.width === 0 || rect.top > 140) return false;
+      const txt = ((b.textContent || "") + " " + (b.getAttribute("aria-label") || "") + " " + (b.getAttribute("title") || "")).trim();
+      return /(close|×|✕|✖)/i.test(txt);
+    });
+
+    closeBtns.forEach((closeBtn) => {
+      const bar = closeBtn.parentElement;
+      if (!bar) return;
+      const siblings = Array.from(bar.querySelectorAll("button, [role=button]"));
+      if (siblings.length >= 3) {
+        siblings.forEach((btn) => {
+          if (btn.id === "bg-music-btn") return;
+          const txt = ((btn.textContent || "") + " " + (btn.getAttribute("aria-label") || "") + " " + (btn.getAttribute("title") || "")).trim();
+          if (!KEEP_RE.test(txt)) {
+            btn.style.setProperty("display", "none", "important");
+          }
+        });
+      }
+    });
+
+    allBtns.forEach((btn) => {
+      if (btn.id === "bg-music-btn") return;
+      const rect = btn.getBoundingClientRect();
+      if (rect.width === 0 || rect.top > 140) return;
+      const txt = ((btn.textContent || "") + " " + (btn.getAttribute("aria-label") || "") + " " + (btn.getAttribute("title") || "")).trim();
+      if (!KEEP_RE.test(txt) && HIDE_RE.test(txt)) {
+        btn.style.setProperty("display", "none", "important");
+      }
+    });
+  }
+
+  cleanTopHud();
+  new MutationObserver(cleanTopHud).observe(document.documentElement, {
+    childList: true,
+    subtree: true,
+    attributes: true
   });
 })();
 </script>
