@@ -2307,171 +2307,53 @@ Paste your personal note inside STORY_CONFIG.heartfeltMessage in index.html — 
 </script>
 
 
-<style id="clean-video-ui">
-.video-controls, .vid-controls, .clip-controls, .video-actions, .video-bar, .media-controls,
-[data-action*="mute"], [data-action*="clip"], [data-action*="full"] {
-  display: none !important;
+
+<style id="clean-all-ui">
+.video-controls,.vid-controls,.clip-controls,.video-actions,.video-bar,.media-controls,
+[data-action*="mute"],[data-action*="clip"],[data-action*="full"]{display:none!important}
+video::-webkit-media-controls{display:none!important}
+.clean-hud-btn,.clean-hud-btn.active,.clean-hud-btn.paused,.clean-hud-btn.is-paused{
+  background:rgba(8,20,46,.72)!important;background-image:none!important;
+  color:#fff!important;border-color:rgba(255,255,255,.25)!important;box-shadow:none!important
 }
-video::-webkit-media-controls {
-  display: none !important;
-}
+.clean-hud-btn *{color:#fff!important}
 </style>
-<script id="clean-video-script">
-(function () {
-  const HIDE_RE = /(watch\s*full|full\s*clip|highlight|unmute|mute|🔇|🔊|sound\s*on|sound\s*off)/i;
-
-  function cleanVideoUI() {
-    document.querySelectorAll("video").forEach((v) => {
-      v.muted = true;
-      v.defaultMuted = true;
-      v.volume = 0;
-      v.removeAttribute("controls");
-    });
-
-    document.querySelectorAll("button, [role=button]").forEach((btn) => {
-      if (btn.id === "bg-music-btn") return;
-      if (btn.closest("header, .hud, .top-hud, .story-header, .cover, #cover")) return;
-      const label = ((btn.textContent || "") + " " + (btn.getAttribute("aria-label") || "")).trim();
-      if (HIDE_RE.test(label)) {
-        btn.style.setProperty("display", "none", "important");
-        const parent = btn.parentElement;
-        if (parent && parent.tagName === "DIV") {
-          const visibleKids = Array.from(parent.children).filter(
-            (el) => getComputedStyle(el).display !== "none"
-          );
-          if (visibleKids.length === 0) {
-            parent.style.setProperty("display", "none", "important");
+<script id="clean-all-js">
+(function(){
+  const PLAY='<svg data-ic="p" style="pointer-events:none;display:block" viewBox="0 0 24 24" width="14" height="14" fill="#fff"><path d="M8 5v14l11-7z"/></svg>';
+  const PAUSE='<svg data-ic="s" style="pointer-events:none;display:block" viewBox="0 0 24 24" width="14" height="14" fill="#fff"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
+  const KEEP=/(play|pause|close|▶|►|⏸|❚❚|‖|\|\||×|✕|✖)/i;
+  const HIDE_VID=/(watch\s*full|full\s*clip|highlight|unmute|mute|🔇|🔊|sound)/i;
+  function fix(){
+    document.querySelectorAll("video").forEach(v=>{v.muted=true;v.volume=0;v.removeAttribute("controls");});
+    document.querySelectorAll("button,[role=button]").forEach(b=>{
+      if(b.id==="bg-music-btn")return;
+      const r=b.getBoundingClientRect(),t=(b.textContent||"").trim();
+      const m=(t+" "+(b.id||"")+" "+(b.className||"")+" "+(b.getAttribute("aria-label")||"")+" "+(b.getAttribute("title")||"")).trim();
+      if(r.width>0&&r.top<=140){
+        if(/(play|pause)/i.test(m)||/(▶|►|⏸|❚❚|‖|\|\|)/.test(t)){
+          b.classList.add("clean-hud-btn");
+          if(!b.querySelector("svg[data-ic]")){
+            if(/(⏸|❚❚|‖|\|\|)/.test(t))b.innerHTML=PAUSE;
+            else if(/(▶|►)/.test(t))b.innerHTML=PLAY;
           }
+        }else if(/(close|×|✕|✖)/i.test(m)){
+          b.classList.add("clean-hud-btn");
+          const p=b.parentElement;
+          if(p)p.querySelectorAll("button,[role=button]").forEach(s=>{
+            if(s.id==="bg-music-btn")return;
+            const sm=((s.textContent||"")+" "+(s.id||"")+" "+(s.getAttribute("aria-label")||"")+" "+(s.getAttribute("title")||"")).trim();
+            if(!KEEP.test(sm))s.style.setProperty("display","none","important");
+          });
         }
+      }else if(!b.closest("header,.hud,.top-hud,.story-header,.cover,#cover")&&HIDE_VID.test(m)){
+        b.style.setProperty("display","none","important");
       }
     });
   }
-
-  cleanVideoUI();
-  new MutationObserver(cleanVideoUI).observe(document.documentElement, {
-    childList: true,
-    subtree: true
-  });
-})();
-</script>
-
-
-<script id="clean-hud-buttons">
-(function () {
-  const KEEP_RE = /(play|pause|close|▶|❚❚|⏸|×|✕|✖)/i;
-  const HIDE_RE = /(mute|unmute|sound|audio|volume|gallery|grid|memories|🔇|🔊|🔈|🔉|▦|⊞|▤|☷)/i;
-
-  function cleanTopHud() {
-    const allBtns = Array.from(document.querySelectorAll("button, [role=button]"));
-    const closeBtns = allBtns.filter((b) => {
-      if (b.id === "bg-music-btn") return false;
-      const rect = b.getBoundingClientRect();
-      if (rect.width === 0 || rect.top > 140) return false;
-      const txt = ((b.textContent || "") + " " + (b.getAttribute("aria-label") || "") + " " + (b.getAttribute("title") || "")).trim();
-      return /(close|×|✕|✖)/i.test(txt);
-    });
-
-    closeBtns.forEach((closeBtn) => {
-      const bar = closeBtn.parentElement;
-      if (!bar) return;
-      const siblings = Array.from(bar.querySelectorAll("button, [role=button]"));
-      if (siblings.length >= 3) {
-        siblings.forEach((btn) => {
-          if (btn.id === "bg-music-btn") return;
-          const txt = ((btn.textContent || "") + " " + (btn.getAttribute("aria-label") || "") + " " + (btn.getAttribute("title") || "")).trim();
-          if (!KEEP_RE.test(txt)) {
-            btn.style.setProperty("display", "none", "important");
-          }
-        });
-      }
-    });
-
-    allBtns.forEach((btn) => {
-      if (btn.id === "bg-music-btn") return;
-      const rect = btn.getBoundingClientRect();
-      if (rect.width === 0 || rect.top > 140) return;
-      const txt = ((btn.textContent || "") + " " + (btn.getAttribute("aria-label") || "") + " " + (btn.getAttribute("title") || "")).trim();
-      if (!KEEP_RE.test(txt) && HIDE_RE.test(txt)) {
-        btn.style.setProperty("display", "none", "important");
-      }
-    });
-  }
-
-  cleanTopHud();
-  new MutationObserver(cleanTopHud).observe(document.documentElement, {
-    childList: true,
-    subtree: true,
-    attributes: true
-  });
-})();
-</script>
-
-
-<style id="fix-pause-style">
-button.clean-hud-btn,
-[role="button"].clean-hud-btn,
-button[id*="pause" i]:not(#bg-music-btn),
-button[aria-label*="pause" i]:not(#bg-music-btn),
-button[aria-label*="play" i]:not(#bg-music-btn) {
-  background: rgba(8, 20, 46, 0.72) !important;
-  background-image: none !important;
-  color: #ffffff !important;
-  border-color: rgba(255, 255, 255, 0.24) !important;
-  box-shadow: none !important;
-}
-button.clean-hud-btn:hover,
-[role="button"].clean-hud-btn:hover {
-  background: rgba(255, 255, 255, 0.14) !important;
-  border-color: rgba(255, 255, 255, 0.4) !important;
-}
-</style>
-<script id="fix-pause-script">
-(function () {
-  const PLAY_SVG = '<svg data-clean-icon="play" viewBox="0 0 24 24" width="14" height="14" fill="#ffffff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
-  const PAUSE_SVG = '<svg data-clean-icon="pause" viewBox="0 0 24 24" width="14" height="14" fill="#ffffff" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
-
-  function stylePauseBtn() {
-    document.querySelectorAll("button, [role=button]").forEach((btn) => {
-      if (btn.id === "bg-music-btn") return;
-      const rect = btn.getBoundingClientRect();
-      if (rect.width === 0 || rect.top > 140) return;
-
-      const rawText = (btn.textContent || "").trim();
-      const meta = [
-        btn.id || "",
-        btn.className || "",
-        btn.getAttribute("aria-label") || "",
-        btn.getAttribute("title") || ""
-      ].join(" ");
-
-      const isPlayPause = /(play|pause)/i.test(meta) || /(▶|►|⏸|❚❚|‖|\|\|)/.test(rawText);
-      if (!isPlayPause) return;
-
-      btn.classList.add("clean-hud-btn");
-      btn.style.setProperty("background", "rgba(8, 20, 46, 0.72)", "important");
-      btn.style.setProperty("color", "#ffffff", "important");
-      btn.style.setProperty("border-color", "rgba(255, 255, 255, 0.24)", "important");
-      btn.style.setProperty("box-shadow", "none", "important");
-
-      if (btn.querySelector("svg[data-clean-icon]")) return;
-
-      if (/(⏸|❚❚|‖|\|\|)/.test(rawText)) {
-        btn.innerHTML = PAUSE_SVG;
-        btn.setAttribute("aria-label", "Pause");
-      } else if (/(▶|►)/.test(rawText)) {
-        btn.innerHTML = PLAY_SVG;
-        btn.setAttribute("aria-label", "Play");
-      }
-    });
-  }
-
-  stylePauseBtn();
-  new MutationObserver(stylePauseBtn).observe(document.documentElement, {
-    childList: true,
-    subtree: true,
-    attributes: true,
-    characterData: true
-  });
+  setInterval(fix,300);
+  document.addEventListener("click",()=>setTimeout(fix,40),true);
+  fix();
 })();
 </script>
 
