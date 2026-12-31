@@ -2238,5 +2238,73 @@ Paste your personal note inside STORY_CONFIG.heartfeltMessage in index.html — 
       requestAnimationFrame(tickProgress);
     };
   </script>
+
+<audio id="bg-music" src="./media/song.mp3" loop preload="auto" playsinline></audio>
+<button id="bg-music-btn" type="button" aria-label="Toggle music" style="position:fixed;top:56px;right:14px;z-index:9999;background:rgba(8,20,46,0.82);color:#f3d9a4;border:1px solid rgba(243,217,164,0.42);border-radius:999px;padding:6px 12px;font:500 12px/1 system-ui,sans-serif;backdrop-filter:blur(8px);cursor:pointer;">♪ Off</button>
+<script>
+(function () {
+  const START_AT = 0;
+  const audio = document.getElementById("bg-music");
+  const btn = document.getElementById("bg-music-btn");
+  if (!audio || !btn) return;
+  audio.volume = 0.5;
+  let userMuted = false;
+  let started = false;
+
+  function syncBtn() {
+    btn.textContent = (!audio.paused && !audio.muted) ? "♪ On" : "♪ Off";
+  }
+
+  function startMusic(e) {
+    if (started || userMuted) return;
+    if (e && (e.target === btn || btn.contains(e.target))) return;
+    if (START_AT > 0 && audio.currentTime < START_AT) {
+      try { audio.currentTime = START_AT; } catch (_) {}
+    }
+    audio.play().then(() => {
+      started = true;
+      syncBtn();
+    }).catch(() => {});
+  }
+
+  document.addEventListener("pointerdown", startMusic, { capture: true });
+  document.addEventListener("click", startMusic, { capture: true });
+
+  btn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    if (audio.paused) {
+      userMuted = false;
+      started = true;
+      audio.play().then(syncBtn).catch(() => {});
+    } else {
+      userMuted = true;
+      audio.pause();
+      syncBtn();
+    }
+  });
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      audio.pause();
+      syncBtn();
+    } else if (started && !userMuted) {
+      audio.play().then(syncBtn).catch(() => {});
+    }
+  });
+
+  setInterval(() => {
+    if (userMuted || !started) return;
+    const unmutedVideo = Array.from(document.querySelectorAll("video"))
+      .some((v) => !v.paused && !v.muted && v.volume > 0);
+    if (unmutedVideo && !audio.paused) {
+      audio.pause();
+      syncBtn();
+    } else if (!unmutedVideo && audio.paused && !document.hidden) {
+      audio.play().then(syncBtn).catch(() => {});
+    }
+  }, 400);
+})();
+</script>
+
 </body>
 </html>
